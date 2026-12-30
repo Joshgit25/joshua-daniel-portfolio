@@ -49,7 +49,7 @@ export class AboutComponent implements AfterViewInit {
     background: [
       {
         title: 'Frontend Angular Developer',
-        meta: '1.6 years of professional experience',
+        meta: '1.5 years of professional experience',
       },
       {
         title: 'BCOMCA, Computer Application',

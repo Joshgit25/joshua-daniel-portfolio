@@ -1,0 +1,274 @@
+<section class="skill-section" id="projects">
+    <div class="grid-bg"></div>
+
+    <div class="container-fluid px-5">
+
+        <p class="section-label" data-aos="fade-right">
+            <b>06</b> // Projects
+        </p>
+
+        <div class="row mt-3">
+            <div class="col-lg-7">
+                <h2 class="beyond-title" data-aos="fade-up">
+                    {{ proj|uppercase }}
+                </h2>
+
+                <h2 class="beyond-title italic-blue" data-aos="fade-up">
+                    &amp; {{ train|uppercase }}.
+                </h2>
+
+                <p class="skills-text mt-4" data-aos="fade-up">
+                    Building practical applications and solving real-world
+                    problems through modern web technologies.
+                </p>
+            </div>
+        </div>
+
+        <!-- Project Cards -->
+        <div class="certi-grid">
+
+            @for (project of projects; track project.id; let i = $index) {
+
+            <div
+                class="proj-wrap"
+                data-aos="fade-up"
+                data-aos-duration="800"
+                [attr.data-aos-delay]="i * 150 + 300"
+            >
+
+                <article class="proj-card">
+
+                    <div class="proj-body">
+
+                        <div class="proj-head">
+                            <span class="proj-index">0{{ i + 1 }}</span>
+
+                            <span class="proj-status">
+                                <span class="dot"></span>
+                                {{ project.status }}
+                            </span>
+                        </div>
+
+                        <p class="proj-issuer">{{ project.category }}</p>
+
+                        <h3 class="proj-title">{{ project.title }}</h3>
+
+                        <p class="proj-desc">{{ project.description[0] }}</p>
+
+                        <!-- Technologies -->
+                        <div class="proj-divider"></div>
+
+                        <ul class="proj-skills">
+                            @for (skill of project.skills; track skill) {
+                            <li>
+                                <span class="proj-chip">{{ skill }}</span>
+                            </li>
+                            }
+                        </ul>
+
+                        <!-- Actions -->
+                        <div class="proj-action">
+
+                            <button
+                                type="button"
+                                class="view-proj-btn"
+                                (click)="openProject(project)"
+                            >
+                                <span>View Details</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+
+                            @if (project.liveUrl) {
+                            <a
+                                [href]="project.liveUrl"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="view-proj-btn"
+                            >
+                                Live Demo
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+            }
+
+        </div>
+
+    </div>
+</section>
+
+
+
+<!-- Project Details Modal -->
+@if (selected; as project) {
+
+<div
+    class="proj-modal"
+    [style.--accent]="project.accent"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="project.title + ' project details'"
+    (click)="closeProjects()"
+>
+
+    <div
+        class="proj-modal__content"
+        (click)="$event.stopPropagation()"
+    >
+
+        <!-- Header -->
+        <div class="project-details__header">
+
+            <p class="proj-issuer">{{ project.category }}</p>
+
+            <h2 class="proj-title">{{ project.title }}</h2>
+
+            <span class="proj-status">
+                <span class="dot"></span>
+                {{ project.status }}
+            </span>
+
+        </div>
+
+        <!-- Close Button -->
+        <button
+            type="button"
+            class="proj-modal__close"
+            (click)="closeProjects()"
+            aria-label="Close project details"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <!-- Scrollable Body -->
+        <div class="project-details__body">
+
+            <!-- Overview -->
+            <div class="project-details__section">
+
+                <h3 class="proj-title">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Project Overview
+                </h3>
+
+                <ul class="project-overview-list">
+                    @for (item of project.description; track $index) {
+                    <li>{{ item }}</li>
+                    }
+                </ul>
+
+            </div>
+
+            <!-- Features -->
+            <div class="project-details__section">
+
+                <h3 class="proj-title">
+                    <i class="fa-solid fa-list-check"></i>
+                    Key Features
+                </h3>
+
+                <ul class="feature-list">
+                    @for (feature of project.features; track feature) {
+                    <li>
+                        <i class="fa-solid fa-check"></i>
+                        {{ feature }}
+                    </li>
+                    }
+                </ul>
+
+            </div>
+
+            <!-- Challenges -->
+            <div class="project-details__section">
+
+                <h3 class="proj-title">
+                    <i class="fa-solid fa-code"></i>
+                    Challenges &amp; Solutions
+                </h3>
+
+                @for (
+                item of project.challenges;
+                track $index;
+                let i = $index
+                ) {
+
+                <div class="challenge-item">
+
+                    <h4 class="challenge-label">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        Challenge {{ i + 1 }}
+                    </h4>
+
+                    <p>{{ item.challenge }}</p>
+
+                    <h4 class="challenge-label solution-label">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        Solution
+                    </h4>
+
+                    <p>{{ item.solution }}</p>
+
+                </div>
+
+                }
+
+            </div>
+
+            <!-- Technologies -->
+            <div class="project-details__section">
+
+                <h3 class="proj-title">
+                    <i class="fa-solid fa-layer-group"></i>
+                    Technologies Used
+                </h3>
+
+                <div class="project-tech-list">
+                    @for (skill of project.skills; track skill) {
+                    <span class="proj-chip">{{ skill }}</span>
+                    }
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Fixed Footer -->
+        <div class="project-details__footer">
+
+            @if (project.liveUrl) {
+            <a
+                [href]="project.liveUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="view-proj-btn"
+            >
+                Live Demo
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+            }
+
+            @if (project.githubUrl) {
+            <a
+                [href]="project.githubUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="view-proj-btn"
+            >
+                GitHub
+                <i class="fa-brands fa-github"></i>
+            </a>
+            }
+
+        </div>
+
+    </div>
+
+</div>
+}

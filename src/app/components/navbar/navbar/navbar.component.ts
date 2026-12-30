@@ -15,9 +15,10 @@ export class NavbarComponent implements OnDestroy {
   links = [
     { id: 'home', n: '01', label: 'Home' },
     { id: 'about', n: '02', label: 'About' },
-    { id: 'skills', n: '03', label: 'skills' },
-    { id: 'resume', n: '04', label: 'Virtual Resume' },
-    { id: 'contact', n: '05', label: 'Connect', accent: true },
+    { id: 'skills', n: '03', label: 'Skills' },
+    { id: 'projects', n: '04', label: 'Projects' },
+    { id: 'resume', n: '05', label: 'Virtual Resume' },
+    { id: 'contact', n: '06', label: 'Connect', accent: true },
   ];
 
   toggleMenu(): void {

@@ -19,8 +19,8 @@ export class VirtualResumeComponent implements AfterViewInit {
   contents: Section = 'overview';
 
   showResume = false;
-  previewResume = '/updated_resume.jpeg';
-  resumePdf = '/Joshua_Daniel_Resume.pdf';
+  previewResume = '/Joshua_resume.jpeg';
+  resumePdf = '/Joshua_Dev.pdf';
 
   stacks = [
     { id: 1, name: 'Frontend', tech: 'HTML5, CSS3, JavaScript, TypeScript, Angular 19, Bootstrap 5' },

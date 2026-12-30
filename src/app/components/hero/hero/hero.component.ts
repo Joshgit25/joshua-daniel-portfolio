@@ -10,11 +10,12 @@ import AOS from 'aos';
 import { ContactComponent } from '../../contact/contact/contact.component';
 import { FooterComponent } from '../../footer/footer/footer.component';
 import { CertificateComponent } from '../../certificate/certificate/certificate.component';
+import { ProjectsComponent } from '../../projects/projects/projects.component';
 
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [NavbarComponent, AboutComponent, CommonModule, SkillsComponent, EducationComponent, VirtualResumeComponent, ContactComponent, FooterComponent, CertificateComponent],
+  imports: [NavbarComponent, AboutComponent, CommonModule, SkillsComponent, EducationComponent, VirtualResumeComponent, ContactComponent, FooterComponent, CertificateComponent, ProjectsComponent],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.css',
 })
