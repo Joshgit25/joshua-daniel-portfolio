@@ -3,9 +3,11 @@ import {
   AfterViewInit,
   Component,
   HostListener,
+  inject,
   OnDestroy,
 } from "@angular/core";
 import AOS from "aos";
+import { ResumePreviewService } from "../../../services/resume-preview.service";
 
 type Section = "overview" | "skills" | "projects" | "education";
 
@@ -19,6 +21,7 @@ type Section = "overview" | "skills" | "projects" | "education";
 export class VirtualResumeComponent implements AfterViewInit, OnDestroy {
   firstName = "virtual";
   secondName = "resume";
+  public resumePreview = inject(ResumePreviewService);
 
   readonly sections: Section[] = [
     "overview",
@@ -36,7 +39,6 @@ export class VirtualResumeComponent implements AfterViewInit, OnDestroy {
     education: "#d97706",
   };
 
-  showResume = false;
   previewResume = "/Joshua_resume.jpeg";
   resumePdf = "/Joshua_Dev.pdf";
 
@@ -163,11 +165,11 @@ export class VirtualResumeComponent implements AfterViewInit, OnDestroy {
   }
 
   viewResume(): void {
-    this.showResume = true;
+    this.resumePreview.openPreview();
   }
 
   @HostListener("document:keydown.escape")
   closeResume(): void {
-    this.showResume = false;
+    this.resumePreview.closePreview();
   }
 }

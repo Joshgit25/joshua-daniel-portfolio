@@ -3,11 +3,13 @@ import {
   AfterViewInit,
   Component,
   ElementRef,
+  inject,
   signal,
   viewChild,
 } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import AOS from "aos";
+import { ResumePreviewService } from "../../../services/resume-preview.service";
 
 type Mode = "bio" | "json" | "terminal";
 
@@ -42,8 +44,8 @@ const RESUME_URL = "/assets/Joshua-Daniel-Resume.pdf";
 })
 export class AboutComponent implements AfterViewInit {
   showFullBio: boolean = false;
+  private resumePreview = inject(ResumePreviewService);
 
-  /* ── Bio / JSON / Terminal switch ── */
   readonly modes: { id: Mode; label: string; icon: string }[] = [
     { id: "bio", label: "Bio", icon: "bi-person" },
     { id: "json", label: "JSON", icon: "bi-braces" },
@@ -159,7 +161,6 @@ export class AboutComponent implements AfterViewInit {
     if (mode === "terminal") this.scrollToBottom();
   }
 
-  /** Clicking empty terminal space focuses the prompt, unless text is being selected. */
   focusPrompt(): void {
     if (!window.getSelection()?.toString()) {
       this.prompt()?.nativeElement.focus({ preventScroll: true });
@@ -199,7 +200,7 @@ export class AboutComponent implements AfterViewInit {
     const matches = (isCat ? this.files : this.commandNames).filter((c) =>
       c.startsWith(typed),
     );
-    if (!matches.length) return; // let Tab move focus as usual
+    if (!matches.length) return;
     event.preventDefault();
     if (matches.length === 1) {
       this.command = (isCat ? "cat " : "") + matches[0];
@@ -321,6 +322,7 @@ export class AboutComponent implements AfterViewInit {
           line(s("  email: "), s(EMAIL, "c-cyan", "mailto:" + EMAIL)),
         ];
       case "resume":
+        this.resumePreview.openPreview();
         return [
           line(
             s("→ ", "c-green"),
