@@ -9,79 +9,114 @@
     <div class="row g-5 align-items-center mt-1">
 
       <!-- LEFT: story -->
-      <div class="col-lg-7 col-xl-6" data-aos="fade-up">
+      <div class="col-lg-7 col-xl-6 story-col" data-aos="fade-up">
         <h2 id="about-heading" class="beyond-title">
           Beyond
           <span class="beyond-accent">code.</span>
         </h2>
 
         <blockquote class="manifesto-quote">
-          I build responsive web applications with Angular and modern web technologies. </blockquote>
+          I build responsive web applications with Angular and modern web technologies.
+        </blockquote>
 
-        <div class="bio">
-          <p>
-            I'm Joshua Daniel, a Frontend Developer based in Madurai, Tamil Nadu, with 1.5 years of professional
-            experience building web applications using Angular, TypeScript, HTML5, CSS3, and Bootstrap.
-          </p>
-          <p>
-            I've worked on e-commerce and P2P trading applications, developing interactive user interfaces, admin and
-            user panels, authentication flows, and REST API integrations. I also work with Node.js, Express.js, and
-            MySQL to build and integrate backend services.
-          </p>
-          <p>
-            I enjoy solving practical problems, improving application performance, and continuously learning
-            technologies that help me build better web experiences.
-          </p>
+        <!-- Mode switch -->
+        <div class="mode-switch" role="group" aria-label="Choose how to view my profile">
+          @for (m of modes; track m.id) {
+          <button type="button" [class.active]="activeMode() === m.id" [attr.aria-pressed]="activeMode() === m.id"
+            (click)="setMode(m.id)">
+            <i class="bi" [ngClass]="m.icon" aria-hidden="true"></i> {{ m.label }}
+          </button>
+          }
         </div>
 
-        <!-- Stats -->
-        <!-- <dl class="stats">
-          @for (s of stats; track s.label) {
-            <div class="stat">
-              <dt class="stat-label">{{ s.label }}</dt>
-              <dd class="stat-value">{{ s.value }}</dd>
-            </div>
-          }
-        </dl> -->
+        <!-- BIO -->
+        @if (activeMode() === 'bio') {
+       
 
-        <!-- Tabbed details -->
-        <div class="details">
-          <div class="tablist" role="tablist" aria-label="More about me">
-            @for (t of tabs; track t.id; let i = $index) {
-            <button type="button" role="tab" class="tab" [id]="'about-tab-' + t.id"
-              [class.active]="activeTab() === t.id" [attr.aria-selected]="activeTab() === t.id"
-              [attr.aria-controls]="'about-panel'" [attr.tabindex]="activeTab() === t.id ? 0 : -1"
-              (click)="selectTab(t.id)" (keydown)="onTabKey($event, i)">
-              {{ t.label }}
-            </button>
+<div class="bio-card">   
+  <p>     I'm Joshua Daniel, a Frontend Developer with a Bachelor of Commerce in Computer Applications (B.Com CA) from The American College, Madurai, graduating in 2024. After graduation, I completed a three-month internship as a Junior Web Developer at Spiegel Technologies, where I worked on various development tasks and practical projects. Following my internship, I joined the same company as a full-time developer and gained around 1.5 years of professional experience.   </p>
+
+&#x20; <p>     I have hands-on experience developing e-commerce and P2P trading applications using Angular, HTML5, CSS3, Bootstrap, TypeScript, and JavaScript. My experience includes building responsive user interfaces, admin and user panels, authentication flows, CRUD operations, and REST API integrations. I also have experience working with Node.js, Express.js, MySQL, Postman, Linux, Git, and GitHub.   </p>
+
+&#x20; <p>     I enjoy solving real-world problems, creating user-friendly web applications, improving application performance, and continuously exploring new technologies to enhance my development skills.   </p> </div>
+
+        }
+
+        <!-- JSON: editor window -->
+        @if (activeMode() === 'json') {
+        <div class="window editor">
+          <div class="titlebar">
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="title">portfolio — Visual Studio Code</span>
+          </div>
+
+          <div class="editor-tabs">
+            <span class="file-tab"><b>{{ '{ }' }}</b> developer_profile.json</span>
+            <button type="button" class="copy" (click)="copyJson()">{{ copied() ? '✓ Copied' : 'Copy' }}</button>
+          </div>
+
+          <div class="crumbs">src › data › developer_profile.json</div>
+
+          <div class="code" tabindex="0" role="region" aria-label="Developer profile as JSON">
+            @for (row of jsonLines; track $index) {
+            <div class="row-line">
+              <span class="ln" aria-hidden="true">{{ $index + 1 }}</span>
+              <code>@for (t of row; track $index) {<span [class]="t.cls">{{ t.text }}</span>}</code>
+            </div>
             }
           </div>
 
-          <ul class="panel" id="about-panel" role="tabpanel" [attr.aria-labelledby]="'about-tab-' + activeTab()">
-            @for (item of items(); track item.title) {
-            <li class="panel-item">
-              <span class="panel-title">{{ item.title }}</span>
-              @if (item.meta) {
-              <span class="panel-meta">{{ item.meta }}</span>
-              }
-            </li>
+          <div class="statusbar">
+            <span>⎇ main</span>
+            <span class="push">Ln {{ jsonLines.length }}, Col 2</span>
+            <span>Spaces: 2</span>
+            <span>UTF-8</span>
+            <span>JSON</span>
+          </div>
+        </div>
+        }
+
+        <!-- TERMINAL -->
+        @if (activeMode() === 'terminal') {
+        <div class="window terminal">
+          <div class="titlebar">
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="title">joshua&#64;dev: ~/portfolio — zsh</span>
+          </div>
+
+          <p class="hint">Try typing "help"</p>
+
+          <div class="chips" role="group" aria-label="All commands">
+            @for (cmd of chips; track cmd) {
+            <button type="button" (click)="runCommand(cmd)">{{ cmd }}</button>
             }
-          </ul>
-        </div>
+          </div>
 
-        <!-- Actions -->
-        <div class="actions">
-          <a class="btn-solid" href="#resume">View resume</a>
-          <a class="btn-ghost" href="#contact">Get in touch</a>
-        </div>
+          <div class="screen" #screen (click)="focusPrompt()">
+            <div class="c-dim">Last login: {{ lastLogin }} on ttys001</div>
 
+            <div role="log" aria-live="polite">
+              @for (l of lines(); track $index) {
+              <div class="t-line" [class.help-row]="l.help">@if (l.prompt) {<span class="ps1"><span class="c-green">joshua&#64;dev</span>&ngsp;<span class="c-blue">~/portfolio</span>&ngsp;<span class="c-magenta">%</span>&ngsp;</span>}@for (seg of l.segs; track $index) {@if (seg.href) {<a [class]="seg.cls" [href]="seg.href" target="_blank" rel="noopener">{{ seg.text }}</a>} @else {<span [class]="seg.cls">{{ seg.text }}</span>}}</div>
+              }
+            </div>
+          </div>
+
+          <form class="input-bar" (ngSubmit)="runCommand()">
+            <span class="c-green" aria-hidden="true">$</span>
+            <input #cli type="text" name="command" placeholder="type command..." aria-label="Terminal command"
+              autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="send" [(ngModel)]="command"
+              (keydown)="onTerminalKey($event)">
+            <button type="submit">Run</button>
+          </form>
+        </div>
+        }
       </div>
 
       <!-- RIGHT: portrait -->
       <div class="col-lg-5 col-xl-6 portrait-col" data-aos="fade-up" data-aos-delay="120">
         <figure class="portrait">
-          <img class="portrait-img" src="/about.me.png" alt="Portrait of Joshua Daniel"
-            loading="lazy">
+          <img class="portrait-img" src="/about.me.png" alt="Portrait of Joshua Daniel" loading="lazy">
           <figcaption class="portrait-tag">
             <span class="status-dot" aria-hidden="true"></span>
             <span>
