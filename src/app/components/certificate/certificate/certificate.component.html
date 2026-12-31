@@ -16,11 +16,6 @@
 
         <div class="certi-grid">
             @for (cert of certificates; track cert.id; let i = $index) {
-                <!--
-                    AOS rule: never put data-aos on an element that has its own hover
-                    transition (card, chip, button) - AOS overrides `transition`, so the
-                    hover would snap. AOS sits on wrappers; hover styling on inner elements.
-                -->
                 <div class="cert-wrap" data-aos="fade-up" data-aos-duration="800" [attr.data-aos-delay]="i * 150 + 300">
                     <article class="cert-card">
 

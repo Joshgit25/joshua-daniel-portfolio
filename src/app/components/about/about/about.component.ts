@@ -1,5 +1,11 @@
 import { CommonModule } from "@angular/common";
-import { AfterViewInit, Component, ElementRef, signal, viewChild } from "@angular/core";
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  signal,
+  viewChild,
+} from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import AOS from "aos";
 
@@ -17,7 +23,11 @@ interface Line {
   segs: Seg[];
 }
 
-const s = (text: string, cls?: string, href?: string): Seg => ({ text, cls, href });
+const s = (text: string, cls?: string, href?: string): Seg => ({
+  text,
+  cls,
+  href,
+});
 const line = (...segs: Seg[]): Line => ({ segs });
 
 const EMAIL = "joshuadaniel.dev@gmail.com";
@@ -31,6 +41,8 @@ const RESUME_URL = "/assets/Joshua-Daniel-Resume.pdf";
   styleUrls: ["./about.component.css"],
 })
 export class AboutComponent implements AfterViewInit {
+  showFullBio: boolean = false;
+
   /* ── Bio / JSON / Terminal switch ── */
   readonly modes: { id: Mode; label: string; icon: string }[] = [
     { id: "bio", label: "Bio", icon: "bi-person" },
@@ -46,9 +58,32 @@ export class AboutComponent implements AfterViewInit {
     experienceYears: 1.5,
     openToWork: true,
     skills: {
-      frontend: ["Angular", "React.js", "JavaScript", "TypeScript", "HTML5", "CSS3", "Bootstrap 5", "Tailwind CSS"],
-      angular: ["Components", "Routing", "Reactive Forms", "RxJS", "Services", "REST API Integration", "Signals"],
-      backend: ["Node.js", "Express.js", "JWT Authentication", "REST API", "WebSockets"],
+      frontend: [
+        "Angular",
+        "React.js",
+        "JavaScript",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "Bootstrap 5",
+        "Tailwind CSS",
+      ],
+      angular: [
+        "Components",
+        "Routing",
+        "Reactive Forms",
+        "RxJS",
+        "Services",
+        "REST API Integration",
+        "Signals",
+      ],
+      backend: [
+        "Node.js",
+        "Express.js",
+        "JWT Authentication",
+        "REST API",
+        "WebSockets",
+      ],
       database: ["MySQL", "PostgreSQL"],
       tools: ["Git", "GitHub", "Postman", "VS Code", "Netlify", "Vercel"],
     },
@@ -58,17 +93,45 @@ export class AboutComponent implements AfterViewInit {
 
   /* ── JSON editor ── */
   private readonly jsonText = JSON.stringify(this.profile, null, 2);
-  readonly jsonLines: Seg[][] = this.jsonText.split("\n").map((l) => this.highlight(l));
+  readonly jsonLines: Seg[][] = this.jsonText
+    .split("\n")
+    .map((l) => this.highlight(l));
   readonly copied = signal(false);
 
   /* ── Terminal ── */
   readonly chips = [
-    "help", "whoami", "skills", "stack --top", "ls", "cat about.txt", "cat skills.json", "cat contact.txt",
-    "neofetch", "pwd", "date", "echo Hello", "history", "resume", "hire-me", "clear",
+    "help",
+    "whoami",
+    "skills",
+    "stack --top",
+    "ls",
+    "cat about.txt",
+    "cat skills.json",
+    "cat contact.txt",
+    "neofetch",
+    "pwd",
+    "date",
+    "echo Hello",
+    "history",
+    "resume",
+    "hire-me",
+    "clear",
   ];
   private readonly commandNames = [
-    "help", "whoami", "skills", "stack --top", "ls", "cat", "neofetch",
-    "pwd", "date", "echo", "history", "resume", "hire-me", "clear",
+    "help",
+    "whoami",
+    "skills",
+    "stack --top",
+    "ls",
+    "cat",
+    "neofetch",
+    "pwd",
+    "date",
+    "echo",
+    "history",
+    "resume",
+    "hire-me",
+    "clear",
   ];
   private readonly files = ["about.txt", "skills.json", "contact.txt"];
 
@@ -85,6 +148,10 @@ export class AboutComponent implements AfterViewInit {
 
   ngAfterViewInit(): void {
     AOS.init({ duration: 700, easing: "ease-out", once: true, offset: 80 });
+  }
+
+  showMore() {
+    this.showFullBio = !this.showFullBio;
   }
 
   setMode(mode: Mode): void {
@@ -105,14 +172,21 @@ export class AboutComponent implements AfterViewInit {
     if (event.ctrlKey && key === "l") {
       event.preventDefault();
       this.lines.set([]);
-    } else if (event.ctrlKey && key === "c" && !window.getSelection()?.toString()) {
+    } else if (
+      event.ctrlKey &&
+      key === "c" &&
+      !window.getSelection()?.toString()
+    ) {
       event.preventDefault();
       this.print({ prompt: true, segs: [s(this.command + "^C")] });
       this.command = "";
     } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
       event.preventDefault();
       const step = event.key === "ArrowUp" ? -1 : 1;
-      this.historyIndex = Math.min(Math.max(this.historyIndex + step, 0), this.history.length);
+      this.historyIndex = Math.min(
+        Math.max(this.historyIndex + step, 0),
+        this.history.length,
+      );
       this.command = this.history[this.historyIndex] ?? "";
     } else if (event.key === "Tab" && !event.shiftKey && this.command) {
       this.autocomplete(event);
@@ -122,13 +196,18 @@ export class AboutComponent implements AfterViewInit {
   private autocomplete(event: KeyboardEvent): void {
     const isCat = this.command.startsWith("cat ");
     const typed = isCat ? this.command.slice(4) : this.command;
-    const matches = (isCat ? this.files : this.commandNames).filter((c) => c.startsWith(typed));
+    const matches = (isCat ? this.files : this.commandNames).filter((c) =>
+      c.startsWith(typed),
+    );
     if (!matches.length) return; // let Tab move focus as usual
     event.preventDefault();
     if (matches.length === 1) {
       this.command = (isCat ? "cat " : "") + matches[0];
     } else {
-      this.print({ prompt: true, segs: [s(this.command)] }, line(s(matches.join("   "))));
+      this.print(
+        { prompt: true, segs: [s(this.command)] },
+        line(s(matches.join("   "))),
+      );
     }
   }
 
@@ -184,22 +263,45 @@ export class AboutComponent implements AfterViewInit {
         ]);
       case "stack":
         return [
-          line(s("frontend  ", "c-magenta"), s("Angular, React.js, TypeScript, Tailwind CSS")),
-          line(s("backend   ", "c-magenta"), s("Node.js, Express.js, WebSockets")),
+          line(
+            s("frontend  ", "c-magenta"),
+            s("Angular, React.js, TypeScript, Tailwind CSS"),
+          ),
+          line(
+            s("backend   ", "c-magenta"),
+            s("Node.js, Express.js, WebSockets"),
+          ),
           line(s("database  ", "c-magenta"), s("MySQL, PostgreSQL")),
         ];
       case "ls":
-        return [line(s(this.files.join("   "), "c-blue"), s("   "), s("resume.pdf", "c-red", RESUME_URL))];
+        return [
+          line(
+            s(this.files.join("   "), "c-blue"),
+            s("   "),
+            s("resume.pdf", "c-red", RESUME_URL),
+          ),
+        ];
       case "cat":
         switch (arg) {
           case "about.txt":
             return this.respond("whoami");
           case "skills.json":
-            return JSON.stringify({ skills: p.skills }, null, 2).split("\n").map((l) => ({ segs: this.highlight(l) }));
+            return JSON.stringify({ skills: p.skills }, null, 2)
+              .split("\n")
+              .map((l) => ({ segs: this.highlight(l) }));
           case "contact.txt":
             return this.respond("hire-me");
           default:
-            return [line(s(arg ? `cat: ${arg}: No such file or directory` : "usage: cat <file>", "c-red"))];
+            return [
+              line(
+                s(
+                  arg
+                    ? `cat: ${arg}: No such file or directory`
+                    : "usage: cat <file>",
+                  "c-red",
+                ),
+              ),
+            ];
         }
       case "neofetch":
         return [
@@ -219,7 +321,12 @@ export class AboutComponent implements AfterViewInit {
           line(s("  email: "), s(EMAIL, "c-cyan", "mailto:" + EMAIL)),
         ];
       case "resume":
-        return [line(s("→ ", "c-green"), s("Open Joshua-Daniel-Resume.pdf", "c-cyan", RESUME_URL))];
+        return [
+          line(
+            s("→ ", "c-green"),
+            s("Open Joshua-Daniel-Resume.pdf", "c-cyan", RESUME_URL),
+          ),
+        ];
       case "pwd":
         return [line(s("/home/joshua/portfolio"))];
       case "date":
@@ -227,7 +334,9 @@ export class AboutComponent implements AfterViewInit {
       case "echo":
         return [line(s(arg))];
       case "history":
-        return this.history.map((h, i) => line(s(String(i + 1).padStart(4) + "  ", "c-dim"), s(h)));
+        return this.history.map((h, i) =>
+          line(s(String(i + 1).padStart(4) + "  ", "c-dim"), s(h)),
+        );
       default:
         return [line(s(`zsh: command not found: ${name}`, "c-red"))];
     }
@@ -251,16 +360,22 @@ export class AboutComponent implements AfterViewInit {
       ["clear", "clear the screen"],
     ];
     return [
-      ...rows.map(([c, d]) => ({ help: true, segs: [s(c, "c-green"), s(d, "c-dim")] })),
+      ...rows.map(([c, d]) => ({
+        help: true,
+        segs: [s(c, "c-green"), s(d, "c-dim")],
+      })),
       line(s("Tab completes, ↑ ↓ browse history.", "c-dim")),
     ];
   }
 
   /** Splits one line of formatted JSON into coloured tokens. */
   private highlight(text: string): Seg[] {
-    const pattern = /("(?:\\.|[^"\\])*")(?=\s*:)|("(?:\\.|[^"\\])*")|(true|false|null)|(-?\d+(?:\.\d+)?)|([{}\[\]])|([^"{}\[\]\dtfn-]+|.)/g;
+    const pattern =
+      /("(?:\\.|[^"\\])*")(?=\s*:)|("(?:\\.|[^"\\])*")|(true|false|null)|(-?\d+(?:\.\d+)?)|([{}\[\]])|([^"{}\[\]\dtfn-]+|.)/g;
     const classes = ["j-key", "j-str", "j-bool", "j-num", "j-brace", ""];
-    return Array.from(text.matchAll(pattern), (m) => s(m[0], classes[m.slice(1).findIndex((g) => g !== undefined)]));
+    return Array.from(text.matchAll(pattern), (m) =>
+      s(m[0], classes[m.slice(1).findIndex((g) => g !== undefined)]),
+    );
   }
 
   async copyJson(): Promise<void> {
@@ -269,7 +384,7 @@ export class AboutComponent implements AfterViewInit {
       this.copied.set(true);
       setTimeout(() => this.copied.set(false), 1500);
     } catch {
-      this.copied.set(false); 
+      this.copied.set(false);
     }
   }
 }

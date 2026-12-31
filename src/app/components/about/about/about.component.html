@@ -33,16 +33,56 @@
         @if (activeMode() === 'bio') {
        
 
-<div class="bio-card">   
-  <p>     I'm Joshua Daniel, a Frontend Developer with a Bachelor of Commerce in Computer Applications (B.Com CA) from The American College, Madurai, graduating in 2024. After graduation, I completed a three-month internship as a Junior Web Developer at Spiegel Technologies, where I worked on various development tasks and practical projects. Following my internship, I joined the same company as a full-time developer and gained around 1.5 years of professional experience.   </p>
+<div class="bio-card">
 
-&#x20; <p>     I have hands-on experience developing e-commerce and P2P trading applications using Angular, HTML5, CSS3, Bootstrap, TypeScript, and JavaScript. My experience includes building responsive user interfaces, admin and user panels, authentication flows, CRUD operations, and REST API integrations. I also have experience working with Node.js, Express.js, MySQL, Postman, Linux, Git, and GitHub.   </p>
+  <p>
+    I'm Joshua Daniel, a Frontend Developer with a Bachelor of Commerce
+    in Computer Applications (B.Com CA) from The American College,
+    Madurai, graduating in 2024. After graduation, I completed a
+    three-month internship as a Junior Web Developer at Spiegel
+    Technologies, where I worked on various development tasks and
+    practical projects. Following my internship, I joined the same
+    company as a full-time developer and gained around 1.5 years of
+    professional experience.
+  </p>
 
-&#x20; <p>     I enjoy solving real-world problems, creating user-friendly web applications, improving application performance, and continuously exploring new technologies to enhance my development skills.   </p> </div>
+  <p>
+    I have hands-on experience developing e-commerce and P2P trading
+    applications using Angular, HTML5, CSS3, Bootstrap, TypeScript,
+    and JavaScript. My experience includes building responsive user
+    interfaces, admin and user panels, authentication flows, CRUD
+    operations, and REST API integrations. I also have experience
+    working with Node.js, Express.js, MySQL, Postman, Linux, Git,
+    and GitHub.
+  </p>
+
+  @if (showFullBio) {
+    <p>
+      I enjoy solving real-world problems, creating user-friendly
+      web applications, improving application performance, and
+      continuously exploring new technologies to enhance my
+      development skills.
+    </p>
+  }
+
+  <button
+    type="button"
+    class="show-more-btn"
+    (click)="showMore()"
+  >
+    {{ showFullBio ? 'Show Less' : 'Show More' }}
+
+    <i
+      class="bi"
+      [ngClass]="showFullBio ? 'bi-chevron-up' : 'bi-chevron-down'"
+    ></i>
+  </button>
+
+</div>
+  
 
         }
-
-        <!-- JSON: editor window -->
+        
         @if (activeMode() === 'json') {
         <div class="window editor">
           <div class="titlebar">

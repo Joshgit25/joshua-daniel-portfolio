@@ -501,3 +501,21 @@ a:focus-visible {
     display: none;
   }
 }
+
+.show-more-btn {
+  border: none;
+  background: transparent;
+  color: #dc3545;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 5px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: 0.3s ease;
+}
+
+.show-more-btn:hover {
+  color: #a71d2a;
+  transform: translateY(-2px);
+}

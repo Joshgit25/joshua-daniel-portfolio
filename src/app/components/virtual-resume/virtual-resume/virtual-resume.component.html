@@ -13,200 +13,152 @@
             <div class="col-lg-5 left-col" data-aos="fade-up" data-aos-delay="100">
                 <div class="left-sticky">
 
-                    <h1 class="beyond-title">{{ firstName | uppercase }}</h1>
-                    <h1 class="beyond-title italic-blue">& {{ secondName | uppercase }}.</h1>
+                    <h1 class="beyond-title">{{ firstName|uppercase }}</h1>
+                    <h1 class="beyond-title italic-blue">&amp; {{ secondName|uppercase }}.</h1>
 
                     <p class="left-desc mt-3">
                         A snapshot of my journey, skills, and experience — crafted into a single document.
                     </p>
 
                     <div class="d-flex mt-4 flex-wrap gap-3">
-                        <button type="button" class="view-btn" (click)="viewResume()" [disabled]="showResume">
-                            <i class="fa fa-eye me-2" aria-hidden="true"></i>
-                            View Resume
-                        </button>
-
                         <a [href]="resumePdf" download class="download-btn" aria-label="Download resume PDF">
                             <i class="fa fa-download me-2" aria-hidden="true"></i>
                             Download PDF
                         </a>
                     </div>
 
-                    <!-- Quick Stats -->
-                    <div class="stats-row mt-5">
-                        <!-- <div class="stat-card">
-                            <span class="stat-number">1.6</span>
-                            <span class="stat-label">Years Exp</span>
-                        </div> -->
-                        <!-- <div class="stat-card">
-                            <span class="stat-number">5+</span>
-                            <span class="stat-label">Projects</span>
-                        </div>
-                        <div class="stat-card">
-                            <span class="stat-number">4+</span>
-                            <span class="stat-label">Tech Stacks</span>
-                        </div> -->
-                    </div>
+                    <button type="button" class="papers" (click)="viewResume()" aria-label="Preview resume">
+                        <span class="sheet sheet-c"></span>
+                        <span class="sheet sheet-b"></span>
+                        <span class="sheet sheet-a">
+                            <span class="seal">JD</span>
+                            <strong>Joshua Daniel</strong>
+                            <small>Angular Developer</small>
+                            <i class="bar"></i><i class="bar short"></i><i class="bar"></i><i class="bar short"></i>
+                            <span class="peek">Click to preview</span>
+                        </span>
+                    </button>
 
                 </div>
             </div>
 
-            <!-- ── RIGHT COLUMN — Detail Card ── -->
-            <div class="col-lg-7 mt-4 mt-lg-0" data-aos="fade-left" data-aos-delay="100">
-                <div class="detail-card">
+            <!-- ── RIGHT COLUMN — Binder ── -->
+            <div class="col-lg-7 mt-4 mt-lg-0" data-aos="fade-up" data-aos-delay="200">
+                <div class="binder" [style.--tab]="colors[contents]">
 
-                    <!-- Header -->
-                    <div class="resume-header">
-                        <h3 class="resume-name">B JOSHUA DANIEL</h3>
-                        <h6 class="resume-role">Computer Application Student • Angular Developer</h6>
-                        <div class="resume-meta">
-                            <span><i class="fa fa-envelope me-1"></i>joshuadaniel.dev&#64;gmail.com</span>
-                            <span><i class="fa fa-phone me-1"></i>+91 9789405333</span>
-                            <span><i class="fa fa-location-dot me-1"></i>Madurai, Tamil Nadu</span>
-                        </div>
-                    </div>
-
-                    <div class="divider-line"></div>
-
-                    <!-- Tabs -->
-                    <nav class="resume-tabs">
-                        <button *ngFor="let s of sections" (click)="selectSection(s)" [class.active]="contents === s">
-                            {{ s | titlecase }}
+                    <nav class="binder-tabs" aria-label="Resume sections">
+                        @for (s of sections; track s) {
+                        <button
+                            type="button"
+                            [style.--c]="colors[s]"
+                            [class.active]="contents === s"
+                            [attr.aria-pressed]="contents === s"
+                            (click)="selectSection(s)"
+                        >
+                            {{ s|titlecase }}
                         </button>
+                        }
                     </nav>
 
-                    <div class="divider-line"></div>
-
-                    <!-- Tab Content -->
-                    <div class="tab-content-area" [ngSwitch]="contents">
-
-                        <!-- OVERVIEW -->
-                        <div *ngSwitchCase="'overview'" id="overview" class="content-main">
-                            <h6 class="content-heading">CAREER OBJECTIVE & VISION</h6>
-                            <p class="content-para">
-                                Front-End Developer with 1.5 years of professional experience specializing in
-                                Angular, TypeScript, JavaScript, HTML5, CSS3 and Bootstrap. Experienced in
-                                developing P2P web applications, full-stack Admin and User Panels, responsive
-                                interfaces, authentication and authorization flows, RESTful API integration,
-                                Node.js back-end services, rate limiting and MySQL database integration.
-                            </p>
-
-                            <h6 class="content-heading mt-4">EXPERIENCE</h6>
-                            <div class="exp-item" *ngFor="let exp of experience">
-                                <div class="exp-header">
-                                    <span class="exp-role">{{ exp.role }}</span>
-                                    <span class="exp-period">{{ exp.period }}</span>
-                                </div>
-                                <p class="exp-company">{{ exp.company }}</p>
-                                <ul class="exp-points">
-                                    <li *ngFor="let point of exp.points">{{ point }}</li>
-                                </ul>
+                    <div class="cover">
+                        <header>
+                            <h3 class="resume-name">B JOSHUA DANIEL</h3>
+                            <p class="resume-role">Computer Application Student • Angular Developer</p>
+                            <div class="resume-meta">
+                                <a href="mailto:joshuadaniel.dev&#64;gmail.com"><i class="fa fa-envelope me-1"></i>joshuadaniel.dev&#64;gmail.com</a>
+                                <a href="tel:+919789405333"><i class="fa fa-phone me-1"></i>+91 9789405333</a>
+                                <span><i class="fa fa-location-dot me-1"></i>Madurai, Tamil Nadu</span>
                             </div>
-                        </div>
+                        </header>
 
-                        <!-- SKILLS -->
-                        <div *ngSwitchCase="'skills'" class="content-main">
-                            <h6 class="content-heading">TECHNICAL SKILLS</h6>
-                            <div class="row g-3">
-                                <div class="col-md-6" *ngFor="let skill of stacks">
-                                    <div class="stack-card">
-                                        <div class="stack-title">{{ skill.name }}</div>
-                                        <div class="stack-content">{{ skill.tech }}</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        <!-- each case is a new element, so the page turns on every switch -->
+                        <div class="book">
+                            @switch (contents) {
 
-                        <!-- PROJECTS -->
-
-                        <div *ngSwitchCase="'projects'" class="content-main">
-                            <h6 class="content-heading">PROJECTS</h6>
-
-                            <div class="projects-list">
-
-                                <!-- E-Commerce Website -->
-                                <div class="project-item">
-                                    <div class="project-header">
-                                        <div>
-                                            <h5 class="project-title">E-Commerce Website</h5>
-                                            <p class="project-tech">
-                                                Angular · TypeScript · REST API · JSON · HTML · CSS · Bootstrap </p>
-                                        </div>
-                                        <span class="project-number">01</span>
-                                    </div>
-
-                                    <p class="project-description">
-                                        Developed and maintained an e-commerce web application
-                                        with separate admin and user panels to manage products,
-                                        customers, and shopping activities.
-                                    </p>
-
-                                    <ul class="project-points">
-                                        <li>Developed responsive user interfaces using Angular.</li>
-                                        <li>Implemented CRUD operations for managing application data.</li>
-                                        <li>Integrated REST APIs to retrieve and update data.</li>
-                                        <li>Worked on admin and user panel functionalities.</li>
-                                        <li>Improved usability and responsive layouts across devices.</li>
-                                    </ul>
-                                </div>
-
-                                <!-- Trading Website -->
-                                <div class="project-item">
-                                    <div class="project-header">
-                                        <div>
-                                            <h5 class="project-title">Trading Website</h5>
-                                            <p class="project-tech">
-                                                Angular · TypeScript · REST API · JSON · HTML · CSS · Bootstrap
-
-                                            </p>
-                                        </div>
-                                        <span class="project-number">02</span>
-                                    </div>
-
-                                    <p class="project-description">
-                                        Contributed to the development of a trading web application
-                                        with responsive interfaces and dedicated admin and user
-                                        panels for managing application data and trading-related
-                                        information.
-                                    </p>
-
-                                    <ul class="project-points">
-                                        <li>Developed reusable Angular components.</li>
-                                        <li>Implemented CRUD operations for application modules.</li>
-                                        <li>Integrated REST APIs for backend communication.</li>
-                                        <li>Created responsive layouts using HTML, CSS, and Bootstrap.</li>
-                                        <li>Worked on UI improvements and application functionality.</li>
-                                    </ul>
-
-                                </div>
-
-                            </div>
-                        </div>
-
-                        <!-- EDUCATION -->
-                        <div *ngSwitchCase="'education'" class="content-main">
-                            <h6 class="content-heading">EDUCATION</h6>
-                            <div class="edu-item">
-                                <div class="exp-header">
-                                    <span class="exp-role">BCOMCA (Computer Application)</span>
-                                    <span class="exp-period">2021 – 2024</span>
-                                </div>
-                                <p class="exp-company">The American College, Madurai</p>
-                                <div class="exp-header">
-                                    <span class="exp-role">Higher Secondary Certificate (HSC) — 12th</span>
-                                    <span class="exp-period">2020 – 2021</span>
-                                </div>
-                                <p class="exp-company">Madurai • Score: 73%
-
+                            @case ('overview') {
+                            <div class="page">
+                                <h4 class="content-heading">CAREER OBJECTIVE &amp; VISION</h4>
+                                <p class="text">
+                                    Front-End Developer with 1.5 years of professional experience specializing in
+                                    Angular, TypeScript, JavaScript, HTML5, CSS3 and Bootstrap. Experienced in
+                                    developing P2P web applications, full-stack Admin and User Panels, responsive
+                                    interfaces, authentication and authorization flows, RESTful API integration,
+                                    Node.js back-end services, rate limiting and MySQL database integration.
                                 </p>
+
+                                <h4 class="content-heading mt-4">EXPERIENCE</h4>
+                                <ol class="timeline">
+                                    @for (exp of experience; track exp.company) {
+                                    <li>
+                                        <span class="period">{{ exp.period }}</span>
+                                        <h5>{{ exp.role }}</h5>
+                                        <p class="company">{{ exp.company }}</p>
+                                        <ul class="points">
+                                            @for (point of exp.points; track point) {
+                                            <li>{{ point }}</li>
+                                            }
+                                        </ul>
+                                    </li>
+                                    }
+                                </ol>
                             </div>
-                        </div>
+                            }
 
-                        <!-- FALLBACK -->
-                        <div *ngSwitchDefault class="content-main">
-                            <p class="text-muted">Select a section above.</p>
-                        </div>
+                            @case ('skills') {
+                            <div class="page">
+                                <h4 class="content-heading">TECHNICAL SKILLS</h4>
+                                <div class="grid">
+                                    @for (group of stacks; track group.name) {
+                                    <div class="note">
+                                        <h5>{{ group.name }}</h5>
+                                        <div class="chips">
+                                            @for (t of group.tech; track t) {
+                                            <span>{{ t }}</span>
+                                            }
+                                        </div>
+                                    </div>
+                                    }
+                                </div>
+                            </div>
+                            }
 
+                            @case ('projects') {
+                            <div class="page">
+                                <h4 class="content-heading">PROJECTS</h4>
+                                <div class="grid">
+                                    @for (p of projects; track p.title; let i = $index) {
+                                    <article class="note">
+                                        <span class="number">0{{ i + 1 }}</span>
+                                        <h5>{{ p.title }}</h5>
+                                        <p class="company">{{ p.tech }}</p>
+                                        <p class="text">{{ p.description }}</p>
+                                        <ul class="points">
+                                            @for (point of p.points; track point) {
+                                            <li>{{ point }}</li>
+                                            }
+                                        </ul>
+                                    </article>
+                                    }
+                                </div>
+                            </div>
+                            }
+
+                            @case ('education') {
+                            <div class="page">
+                                <h4 class="content-heading">EDUCATION</h4>
+                                <ol class="timeline">
+                                    @for (e of education; track e.title) {
+                                    <li>
+                                        <span class="period">{{ e.period }}</span>
+                                        <h5>{{ e.title }}</h5>
+                                        <p class="company">{{ e.place }}</p>
+                                    </li>
+                                    }
+                                </ol>
+                            </div>
+                            }
+                            }
+                        </div>
                     </div>
                 </div>
             </div>
@@ -216,15 +168,21 @@
 </section>
 
 <!-- ── Resume Preview Modal ── -->
-<div class="resume-modal" *ngIf="showResume" (click)="closeResume()" role="dialog" aria-modal="true"
-    aria-label="Resume preview">
+<div
+    class="resume-modal"
+    *ngIf="showResume"
+    (click)="closeResume()"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Resume preview"
+>
 
     <button type="button" class="resume-modal__close" (click)="closeResume()" aria-label="Close preview">
         <i class="fa fa-times" aria-hidden="true"></i>
     </button>
 
     <div class="resume-modal__content" (click)="$event.stopPropagation()">
-        <img [src]="previewResume" loading="eager" alt="Resume preview" class="resume-modal__img" />
+        <img [src]="previewResume" loading="eager" alt="Resume preview" class="resume-modal__img"/>
     </div>
 
 </div>
